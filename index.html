@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amr Abdrabou — AI Engineering</title>
+<meta name="description" content="Amr Abdrabou — AI Engineering student building AI agents, RAG systems, and production backend systems.">
+<style>
+  :root{
+    --bg:#0b0d12;
+    --bg-alt:#11141c;
+    --card:#161a24;
+    --border:#242938;
+    --text:#e7e9ee;
+    --text-dim:#9aa1b2;
+    --accent:#7c9eff;
+    --accent-2:#7cffc4;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+  header.site{
+    position:sticky;top:0;z-index:10;
+    background:rgba(11,13,18,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .brand{font-weight:700;letter-spacing:0.3px;color:var(--text);}
+  .brand span{color:var(--accent);}
+  nav.top a{margin-left:22px;color:var(--text-dim);font-size:14px;}
+  nav.top a:hover{color:var(--text);text-decoration:none;}
+
+  .hero{padding:88px 0 56px;}
+  .eyebrow{
+    display:inline-block;font-family:var(--mono);font-size:13px;color:var(--accent-2);
+    border:1px solid var(--border);background:var(--bg-alt);padding:4px 10px;border-radius:20px;margin-bottom:20px;
+  }
+  h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 14px;}
+  .hero p.lead{font-size:18px;color:var(--text-dim);max-width:640px;margin:0 0 28px;}
+  .cta-row a.btn{
+    display:inline-block;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:600;margin-right:12px;margin-bottom:10px;
+  }
+  .btn.primary{background:var(--accent);color:#0b0d12;}
+  .btn.primary:hover{opacity:0.9;text-decoration:none;}
+  .btn.ghost{border:1px solid var(--border);color:var(--text);}
+  .btn.ghost:hover{border-color:var(--accent);text-decoration:none;}
+
+  section{padding:56px 0;border-top:1px solid var(--border);}
+  h2{font-size:22px;margin:0 0 8px;}
+  .section-sub{color:var(--text-dim);margin:0 0 32px;font-size:15px;}
+
+  .projects{display:flex;flex-direction:column;gap:20px;}
+  .project{
+    background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px;
+  }
+  .project-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;}
+  .project-title{font-size:18px;font-weight:700;color:var(--text);}
+  .project-tag{font-family:var(--mono);font-size:12px;color:var(--accent-2);}
+  .project p.desc{color:var(--text-dim);margin:8px 0 14px;font-size:15px;}
+  .project ul{margin:0 0 16px;padding-left:18px;color:var(--text-dim);font-size:14px;}
+  .project ul li{margin-bottom:4px;}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .stack span{
+    font-family:var(--mono);font-size:12px;color:var(--text-dim);
+    border:1px solid var(--border);border-radius:6px;padding:3px 8px;
+  }
+  .project-links a{font-size:14px;font-weight:600;margin-right:16px;}
+
+  .tier-note{font-size:12px;color:var(--text-dim);font-family:var(--mono);margin-bottom:8px;display:block;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  .stack-card h3{font-size:14px;color:var(--accent-2);margin:0 0 10px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.5px;}
+  .stack-card p{margin:0;color:var(--text-dim);font-size:14px;}
+
+  .focus-list{display:flex;flex-direction:column;gap:10px;}
+  .focus-list div{
+    display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--text-dim);
+  }
+  .focus-list div::before{content:"→";color:var(--accent);flex-shrink:0;}
+
+  footer{padding:40px 0 60px;color:var(--text-dim);font-size:14px;}
+  footer a{margin-right:18px;}
+
+  ::selection{background:var(--accent);color:#0b0d12;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">Amr<span>.</span>Abdrabou</div>
+    <nav class="top">
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#focus">Focus</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">AI Engineering Student · Sweden</span>
+    <h1>I build AI systems that have to actually work — not just demo well.</h1>
+    <p class="lead">
+      AI engineering student based in Sweden, originally from Egypt, with a background in operations
+      leadership at ICA e-handel. I focus on AI agents, RAG applications, and the unglamorous parts
+      around them: APIs, databases, auth, background jobs, Docker, and safety gates.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/amrabdrabou" target="_blank" rel="noopener">View GitHub</a>
+      <a class="btn ghost" href="https://linkedin.com/in/amrabdrabou" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Featured Projects</h2>
+    <p class="section-sub">Five projects, ordered by relevance to AI engineering — agent architecture and RAG systems first, applied integrations and full-stack breadth after.</p>
+
+    <div class="projects">
+
+      <div class="project">
+        <div class="project-head">
+          <span class="project-title">PatchPilot</span>
+          <span class="project-tag">AI Agent</span>
+        </div>
+        <p class="desc">
+          A custom Python ReAct agent for software development, with its own control UI — not built on
+          an agent framework. Implements the Thought/Action/Observation loop and function-calling parser
+          from scratch, and treats safety as a first-class feature: sandboxed file access, an allowlist
+          for shell commands, approval gates before edits or execution, step/tool-call limits, and
+          context-window compaction on long runs.
+        </p>
+        <ul>
+          <li>Homemade ReAct loop + function-calling, no agent framework dependency</li>
+          <li>Sandboxed, allowlisted, approval-gated tool execution</li>
+          <li>Structured run logs: token usage, tool calls, compaction counts</li>
+          <li>CI on GitHub Actions — backend pytest + frontend Vitest/build</li>
+        </ul>
+        <div class="stack">
+          <span>Python</span><span>FastAPI</span><span>React</span><span>Vite</span><span>Docker</span><span>pytest</span><span>Vitest</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amrabdrabou/PatchPilot" target="_blank" rel="noopener">Repo →</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <span class="project-title">StudyBuddy</span>
+          <span class="project-tag">RAG Platform</span>
+        </div>
+        <p class="desc">
+          A full-stack AI study platform: upload PDFs and notes, ask questions through a RAG-powered
+          chat, and generate summaries, flashcards, and quizzes from the material. Shipped as a real
+          deployable system, with separate dev and production Docker Compose stacks, background job
+          processing, and an nginx/Certbot production proxy.
+        </p>
+        <ul>
+          <li>RAG-based chat over uploaded study material</li>
+          <li>AI-generated summaries, flashcards, quizzes</li>
+          <li>Redis/RQ background workers for document processing</li>
+          <li>Role-based access control, admin panel, Docker Compose (dev + prod)</li>
+        </ul>
+        <div class="stack">
+          <span>FastAPI</span><span>SQLAlchemy</span><span>Alembic</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Redis/RQ</span><span>nginx</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amrabdrabou/StudyBuddy" target="_blank" rel="noopener">Repo →</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <span class="project-title">Prompt Builder</span>
+          <span class="project-tag">Agentic UX</span>
+        </div>
+        <p class="desc">
+          An agent that turns rough ideas into structured, validated XML prompts instead of guessing at
+          the answer immediately — it asks clarifying questions, tracks conversation state, and runs a
+          self-review pass (an LLM-as-judge step) before handing back a finished prompt artifact.
+        </p>
+        <ul>
+          <li>Structured clarification loop with explicit state tracking</li>
+          <li>Validated XML prompt output with required sections</li>
+          <li>LLM-as-judge review pass for clarity and completeness</li>
+          <li>Google OAuth, JWT auth, Postgres, Docker Compose dev/prod profiles</li>
+        </ul>
+        <div class="stack">
+          <span>FastAPI</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>OAuth</span><span>JWT</span><span>Docker</span><span>OpenAI API</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amrabdrabou/prompt_builder" target="_blank" rel="noopener">Repo →</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <span class="project-title">Process Msgs Bot</span>
+          <span class="project-tag">Applied LLM</span>
+        </div>
+        <p class="desc">
+          A Discord bot that fetches new channel messages on demand and summarizes them with an LLM —
+          topics, questions, and action items posted to a dedicated channel. Fully incremental after the
+          first run, with a swappable LLM provider and multi-language prompts stored in the database.
+        </p>
+        <ul>
+          <li>Incremental fetch — only processes messages since the last run</li>
+          <li>Swappable LLM provider: Anthropic or OpenAI via one env var</li>
+          <li>Async PostgreSQL (SQLAlchemy 2.0 + asyncpg)</li>
+          <li>Prompts stored in DB — new languages added without a redeploy</li>
+        </ul>
+        <div class="stack">
+          <span>Python</span><span>discord.py</span><span>AsyncIO</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Anthropic API</span><span>OpenAI API</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amrabdrabou/process_msgs_bot" target="_blank" rel="noopener">Repo →</a>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <span class="project-title">Warehouse Manager</span>
+          <span class="project-tag">Full-Stack · Real-World</span>
+        </div>
+        <p class="desc">
+          A full-stack system replacing Excel-based tracking for frozen-warehouse operations — built by
+          connecting hands-on operations experience to software: damaged goods, lost carriers, short-expiry
+          warnings, automatic shift detection from login time, and real-time dashboards.
+        </p>
+        <ul>
+          <li>Automatic shift detection, role-based access (coordinator/manager)</li>
+          <li>Real-time dashboards, trend analysis, CSV export</li>
+          <li>Touch-friendly UI designed for warehouse-floor use</li>
+        </ul>
+        <div class="stack">
+          <span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>JWT</span><span>Docker</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/amrabdrabou/warehouse-manager" target="_blank" rel="noopener">Repo →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Tech Stack</h2>
+    <p class="section-sub">Languages, infrastructure, and the AI-specific tooling I work in day to day.</p>
+    <div class="grid2">
+      <div class="stack-card">
+        <h3>Languages</h3>
+        <p>Python, TypeScript, SQL</p>
+      </div>
+      <div class="stack-card">
+        <h3>Backend</h3>
+        <p>FastAPI, SQLAlchemy, Alembic, REST APIs</p>
+      </div>
+      <div class="stack-card">
+        <h3>Frontend</h3>
+        <p>React, TypeScript, Tailwind CSS</p>
+      </div>
+      <div class="stack-card">
+        <h3>Data</h3>
+        <p>PostgreSQL, Redis/RQ</p>
+      </div>
+      <div class="stack-card">
+        <h3>AI / LLMs</h3>
+        <p>OpenAI API, Anthropic API, RAG, prompt engineering, agent workflows</p>
+      </div>
+      <div class="stack-card">
+        <h3>Infra & Security</h3>
+        <p>Docker, Docker Compose, nginx, JWT, OAuth, RBAC</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="focus">
+  <div class="wrap">
+    <h2>Current Focus</h2>
+    <div class="focus-list">
+      <div>AI agents with planning, tool use, memory, and safety gates</div>
+      <div>RAG systems — better retrieval quality and evaluation</div>
+      <div>Context engineering for long-running AI workflows</div>
+      <div>Cost and token monitoring for LLM applications</div>
+      <div>Production-minded AI systems, not just prototypes</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 style="margin-bottom:16px;">Let's talk</h2>
+    <p>
+      <a href="https://github.com/amrabdrabou" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/amrabdrabou" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
